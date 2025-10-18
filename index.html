@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome" class="screen active">
+            <h1>QuizMaster Pro</h1>
+            <p class="subtitle">Test your knowledge across multiple categories!</p>
+            
+            <div class="category-grid">
+                <button class="category-card" onclick="startQuiz('general')">
+                    🧠 General Knowledge
+                </button>
+                <button class="category-card" onclick="startQuiz('science')">
+                    🔬 Science
+                </button>
+                <button class="category-card" onclick="startQuiz('history')">
+                    📚 History
+                </button>
+                <button class="category-card" onclick="startQuiz('sports')">
+                    ⚽ Sports
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz" class="screen">
+            <div class="quiz-header">
+                <div>
+                    <strong>Category: <span id="currentCategory"></span></strong>
+                </div>
+                <div class="timer">Time: <span id="timer">30</span>s</div>
+                <div>
+                    Question <span id="currentQ">1</span> of <span id="totalQ">10</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            
+            <div class="question" id="question"></div>
+            
+            <div class="answers" id="answers"></div>
+            
+            <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results" class="screen">
+            <h1>Quiz Complete!</h1>
+            <div class="score-display" id="finalScore"></div>
+            <div class="final-message" id="finalMessage"></div>
+            
+            <button class="btn" onclick="showWelcome()">Play Again</button>
+            <button class="btn" onclick="showStats()">View Stats</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
